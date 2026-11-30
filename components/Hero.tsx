@@ -122,14 +122,11 @@ export default function Hero({ active = true, warm = true }: { active?: boolean;
 
         <div className="hero__text">
           <p className="hero__bless">With the blessings of Allah</p>
-          <p className="hero__pre">The wedding reception of</p>
           <h1 className="hero__names">
             <span className="sr-only">{event.brideFull} and {event.groomFull}</span>
             <NameField names={[event.bride, event.groom]} active={active} />
           </h1>
-          <p className="hero__full">{event.brideFull} &amp; {event.groomFull}</p>
-                    <p className="hero__date">{event.displayDay} &middot; {event.displayDate} {event.displayMonthYear} &middot; {event.displayTime}</p>
-          <p className="hero__nikah">Nikah &middot; {nikah.displayDay} {nikah.displayDate} {nikah.displayMonthYear.split(",")[0].slice(0, 3)} &middot; {nikah.displayTime}</p>
+          <p className="hero__date">{event.displayDay}, {event.displayDate} {event.displayMonthYear.replace(',', '')}</p>
         </div>
 
         <OpenButton href="#invitation" label="See the details" />
