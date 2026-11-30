@@ -135,7 +135,7 @@ export default function Closing() {
     <footer ref={root} className="cf" aria-label="Closing">
       <div className="cf__frame">
         <div className="cf__zoom">
-          <img className="cf__bg" src="/media/footer-scene.webp" alt="A couple under a flower arch by the sea at dusk" width={941} height={1672} loading="lazy" decoding="async" />
+          <img className="cf__bg" src="/media/footer-scene.webp" alt="Amna and Nirjas under a flower arch by the sea at sunset" width={941} height={1672} loading="lazy" decoding="async" />
           <svg ref={svg} className="cf__bfs" viewBox={`0 0 ${VW} ${VH}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
               <linearGradient id="bf-cream" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fffdf8" /><stop offset=".65" stopColor="#f6e6d4" /><stop offset="1" stopColor="#f2cfc0" /></linearGradient>
@@ -165,7 +165,6 @@ export default function Closing() {
         <div className="cf__end">
           <p className="cf__see">See you on</p>
           <p className="cf__date">{event.displayDate} {month}</p>
-          <svg className="cf__swash" viewBox="0 0 160 14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true"><path d="M4 8C32 2 56 12 80 7C104 2 124 11 156 6" /><circle cx="80" cy="7.5" r="1.8" fill="currentColor" stroke="none" /></svg>
           <p className="cf__sub">{year} · {event.displayDay} · {event.displayTime}</p>
           <button type="button" className="cf__top" onClick={() => goTo(0)}>
             <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5" /></svg>

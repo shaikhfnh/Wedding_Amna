@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { event } from '../lib/event';
 
 /* The date, hung on a washing line like photographs left to dry.
  * Everything swings all the time on a slow pendulum with a little wind, the page scroll gives it a push,
@@ -22,11 +21,9 @@ interface Card {
 }
 
 const DEFS: Def[] = [
-  { id: 'a', kind: 'photo', row: 0, fx: 0.86, img: '/media/mem-swans.jpg', alt: 'Two swans on a garden pond', tilt: 0.06, ar: 4 / 3 },
-  { id: 'b', big: true, kind: 'photo', row: 0, fx: 0.5, img: '/media/mem-garden.jpg', alt: 'A garden pavilion by the water at sunset', tilt: 0.02, ar: 1.32 },
-  { id: 'c', kind: 'photo', row: 0, fx: 0.14, img: '/media/mem-lantern.jpg', alt: 'A lantern among roses', tilt: -0.07, ar: 4 / 3 },
-  { id: 'd', kind: 'date', row: 1, fx: 0.3, tilt: 0.02 },
-  { id: 'e', kind: 'venue', row: 1, fx: 0.76, tilt: -0.04 },
+  { id: 'a', kind: 'photo', row: 0, fx: 0.86, img: '/media/mem-swans.jpg', alt: 'Amna and Nirjas under a flower arch by the sea at sunset', tilt: 0.06, ar: 4 / 3 },
+  { id: 'b', big: true, kind: 'photo', row: 0, fx: 0.5, img: '/media/mem-garden.jpg', alt: 'Amna and Nirjas walking hand in hand through a rose garden', tilt: 0.02, ar: 1.32 },
+  { id: 'c', kind: 'photo', row: 0, fx: 0.14, img: '/media/mem-lantern.jpg', alt: 'Amna and Nirjas, close up, with a bouquet of roses', tilt: -0.07, ar: 4 / 3 },
 ];
 
 /* rain behind the cards: fixed numbers, so server and browser render the same thing */
@@ -92,8 +89,8 @@ export default function DateLine() {
       });
       cards.forEach((c) => { if (c.def.row === 0) rowAbottom = Math.max(rowAbottom, y0[0] + sag[0] + c.h + 6); });
       y0[1] = rowAbottom + 54;
-      const rowBh = Math.max(...cards.filter((c) => c.def.row === 1).map((c) => c.h));
-      H = y0[1] + sag[1] + rowBh + 70;
+      const rowBh = Math.max(0, ...cards.filter((c) => c.def.row === 1).map((c) => c.h));
+      H = rowBh > 0 ? y0[1] + sag[1] + rowBh + 70 : rowAbottom + 36;
       place();
       area.style.height = H + 'px';
       area.style.setProperty('--H', H + 'px');
@@ -236,6 +233,7 @@ export default function DateLine() {
       // the two strings follow the cards that tug them
       [strA.current, strB.current].forEach((path, row) => {
         if (!path) return;
+        if (row === 1) { path.setAttribute('d', ''); return; }
         const N = 30; let d = '';
         for (let i = 0; i <= N; i++) {
           const x = -6 + (W + 12) * i / N;
@@ -427,10 +425,9 @@ export default function DateLine() {
 
   return (
     <section ref={root} id="invitation" className="dl" aria-labelledby="dl-h">
-      <p className="dl__eyebrow">Save the date</p>
       <h2 id="dl-h" className="dl__title">A day to remember</h2>
 
-      <div ref={box} className="dl__area" role="group" aria-label="Photographs and details of the day, hung on a line. Drag any of them to make it swing.">
+      <div ref={box} className="dl__area" role="group" aria-label="Photographs of the couple, hung on a line. Drag any of them to make it swing.">
         <div className="dl__rain" aria-hidden="true">
           {RAIN.map((r, i) => (
             <i key={i} style={{ ['--x' as string]: `${r.x}%`, ['--d' as string]: `${r.d}s`, ['--t' as string]: `${r.t}s`, ['--l' as string]: `${r.l}px` }} />
@@ -455,29 +452,12 @@ export default function DateLine() {
                 {d.cap && <span className="dl__cap">{d.cap}</span>}
               </>
             )}
-            {d.kind === 'date' && (
-              <div className="dl__date" aria-label={`${event.displayDay}, ${event.displayDate} ${event.displayMonthYear}, ${event.displayTime}`}>
-                <small>{event.displayDay}</small>
-                <b>{event.displayDate}</b>
-                <span>{event.displayMonthYear.replace(',', '')}</span>
-                <svg viewBox="0 0 100 96" aria-hidden="true"><path d="M50 88 C18 62 6 44 6 29 C6 15 17 7 28 7 C38 7 46 13 50 21 C54 13 62 7 72 7 C83 7 94 15 94 29 C94 44 82 62 50 88 Z" /></svg>
-                <em>{event.displayTime} {event.tzLabel}</em>
-              </div>
-            )}
-            {d.kind === 'venue' && (
-              <div className="dl__venue">
-                <small>The Reception</small>
-                <strong>{event.venue.line1.replace(/,$/, '')}</strong>
-                <span>{event.venue.line2.replace(/\.$/, '')}</span>
-              </div>
-            )}
           </div>
         ))}
         <button ref={loose} type="button" className="dl__back">Hang them back</button>
       </div>
 
       <p className="dl__hint">Pull one off. Drop it on another to swap.</p>
-      <p className="sr-only">{event.displayDay}, {event.displayDate} {event.displayMonthYear} at {event.displayTime} {event.tzLabel}. {event.venue.addressOneLine}.</p>
     </section>
   );
 }

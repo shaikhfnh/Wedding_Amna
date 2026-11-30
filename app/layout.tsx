@@ -10,6 +10,7 @@ import '@fontsource/pinyon-script/400.css';
 import '@fontsource/allura/400.css';
 import './globals.css';
 import './redesign.css';
+import './minimal.css';
 import { event, events, fullNames, siteUrl } from '../lib/event';
 
 const base = siteUrl();

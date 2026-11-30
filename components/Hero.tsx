@@ -128,8 +128,7 @@ export default function Hero({ active = true, warm = true }: { active?: boolean;
             <NameField names={[event.bride, event.groom]} active={active} />
           </h1>
           <p className="hero__full">{event.brideFull} &amp; {event.groomFull}</p>
-          <span className="hero__rule" aria-hidden="true" />
-          <p className="hero__date">{event.displayDay} &middot; {event.displayDate} {event.displayMonthYear} &middot; {event.displayTime}</p>
+                    <p className="hero__date">{event.displayDay} &middot; {event.displayDate} {event.displayMonthYear} &middot; {event.displayTime}</p>
           <p className="hero__nikah">Nikah &middot; {nikah.displayDay} {nikah.displayDate} {nikah.displayMonthYear.split(",")[0].slice(0, 3)} &middot; {nikah.displayTime}</p>
         </div>
 

@@ -55,9 +55,7 @@ export default function VenuePanel() {
 
   return (
     <section ref={root} id="map" className="screen vp" aria-labelledby="vp-h">
-      <p className="screen__eyebrow" id="vp-h">Where</p>
-
-      <p className="vp__script" aria-hidden="true">Find us</p>
+      <h2 className="vp__h" id="vp-h">Find us</h2>
 
       <div className="vp__panel">
         <div className="vp__arch">
