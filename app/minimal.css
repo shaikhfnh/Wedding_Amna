@@ -135,3 +135,11 @@ body{font-variant-numeric:lining-nums}
 .pg{background:var(--tint)!important}
 .pg__no{display:flex!important;flex-direction:column!important;gap:4px!important;font-size:16px!important;line-height:1!important;height:auto!important;margin:0!important;justify-content:center!important}
 .pg__no b,.pg__no span{margin:0!important;height:auto!important;line-height:.95!important}
+
+/* envelope: fill the whole phone screen, no top/bottom bands */
+@media (max-width:599px){
+  .intro .fit__frame{width:100vw!important;height:100svh!important;aspect-ratio:auto!important;-webkit-mask-image:none!important;mask-image:none!important}
+  .intro .fit__frame>.fit__media{object-fit:cover;object-position:50% 50%}
+  .intro__ext{display:none!important}
+}
+.intro__hint{background:rgba(255,250,245,.88);padding:9px 18px;border-radius:999px}
